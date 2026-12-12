@@ -1,0 +1,52 @@
+# SC Copilot v1 — configuration
+# All paths are relative to the project root unless absolute.
+
+stt:
+  # faster-whisper model size: tiny.en | base.en | small.en | medium.en
+  # small.en is a good balance of accuracy vs latency on an RTX 5080.
+  model: "small.en"
+  language: "en"
+  vad: true                 # use whisper's built-in voice-activity filtering
+  # End-of-speech detection for push-to-talk recording:
+  silence_seconds: 1.2      # stop recording after this much trailing silence
+  max_record_seconds: 20    # hard cap on a single utterance
+  energy_threshold: 0.012   # RMS level above which we consider the mic "speaking"
+
+llm:
+  ollama_url: "http://localhost:11434"
+  model: "llama3.1:8b"
+  temperature: 0.7
+  max_tokens: 512
+  # Inject the SC reference + patch notes into the system prompt context.
+  use_reference_data: true
+  use_patch_notes: true
+
+tts:
+  engine: "piper"
+  output_device: null       # null = system default output device
+  # Piper synthesis params (overridable per-voice in voices/voice_registry.yaml)
+  length_scale: 1.0         # >1 = slower speech
+  noise_scale: 0.667
+  noise_w_scale: 0.8
+
+voice:
+  default: "Nova"
+  registry: "voices/voice_registry.yaml"
+
+audio:
+  input_device: null        # null = system default microphone
+  sample_rate: 16000        # faster-whisper expects 16 kHz mono
+  channels: 1
+
+wake:
+  enabled: true
+  phrase: "hey copilot"     # wake word (also matches "hey computer", "ok copilot")
+  # In wake-word mode the mic is always hot and only triggers the LLM on the wake phrase.
+  # In push-to-talk mode you press Enter, speak, and it stops on silence.
+
+ui:
+  # Print the transcript and the copilot's text to the console too.
+  echo_transcript: true
+  echo_response: true
+  # Interrupt/skip TTS by pressing Enter while it is speaking.
+  barge_in: true
