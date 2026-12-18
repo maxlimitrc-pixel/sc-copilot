@@ -44,7 +44,9 @@ class Conversation:
             self.previous=d['title']+'. '+d['body'][:260]+'. '+d['ver']
             if d['kind'] not in ['Calculation','Mining math','Directory']:self.topic=d['title']
             return self.previous
-        if q in ['help','examples']:return 'Ask about ships, shopping, equipment, ore, missions or recipes. Say next result, source, repeat, or clear subject.'
+        if q in ['help','examples']:
+            self.previous='Ask about ships, shopping, equipment, ore, missions or recipes. Say next result, source, repeat, or clear subject.'
+            return self.previous
         r=companion.respond(dict(q=q,topic=self.topic,pending=self.pending,online=self.online,model=self.model))
         self.topic=r.get('topic',self.topic);self.pending=r.get('pending','')
         self.previous=r['text'];self.results=r['hits'];self.index=0
@@ -53,13 +55,27 @@ def wake_text(t):
     m=re.match(r'^\s*(?:hey\s+)?(?:nova|co[ -]?pilot)\b[ ,.?!-]*(.*)',t,re.I)
     return m.group(1) if m else None
 def main():
+    quick='--wake' in sys.argv
+    if quick and '--text' in sys.argv:raise SystemExit('Choose either --wake or --text.')
+    if sys.platform=='win32' and '--text' not in sys.argv:
+        # The OS closes this process-owned handle on exit.
+        kernel=ctypes.WinDLL('kernel32',use_last_error=True)
+        create=kernel.CreateMutexW
+        create.argtypes=[ctypes.c_void_p,ctypes.c_int,ctypes.c_wchar_p]
+        create.restype=ctypes.c_void_p
+        handle=create(None,0,r'Local\SCFlightVoice04')
+        if not handle:raise ctypes.WinError(ctypes.get_last_error())
+        if ctypes.get_last_error()==183:
+            print('Flight Voice is already running.')
+            return
     knowledge.install()
     keyboard='--text' in sys.argv
     if not keyboard and sys.platform!='win32':raise SystemExit('Voice mode needs Windows. Use --text for terminal questions.')
     print('SC COPILOT 0.4  /  Voice reference only. No game commands.')
-    handsfree=not keyboard and input('Type WAKE for continuous recognition with Nova, or press Enter for Ctrl+Alt+F8: ').lower()=='wake'
-    online=input('Allow missed questions and subject terms to be sent to starcitizen.tools? [y/N] ').lower()=='y'
-    model=input('Use local Ollama summaries when available? [y/N] ').lower()=='y'
+    handsfree=quick or not keyboard and input('Type WAKE for continuous recognition with Nova, or press Enter for Ctrl+Alt+F8: ').lower()=='wake'
+    online=not quick and input('Allow missed questions and subject terms to be sent to starcitizen.tools? [y/N] ').lower()=='y'
+    model=not quick and input('Use local Ollama summaries when available? [y/N] ').lower()=='y'
+    if quick:print('Hands-free mode. Wiki and Ollama off. Say Nova, stop listening to exit.')
     chat=Conversation(online,model)
     if not keyboard:
         from ctypes import wintypes
