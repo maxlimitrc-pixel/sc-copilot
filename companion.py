@@ -19,7 +19,7 @@ def numbers(text):
 def clean(q):
     q=re.sub(r'(?<=\d),(?=\d{3}\b)','',q.lower().strip())
     q=re.sub(r'^(?:nova |copilot |co pilot |ask )+','',q)
-    q=re.sub(r'[^a-z0-9. %\-]',' ',q).strip(' .')
+    q=re.sub(r'[^a-z0-9. %-]',' ',q).strip(' .')
     q=re.sub(r'\bquant(?:a|u)nium\b','quantainium',q)
     q=re.sub(r'\bmark (?:two|2)\b','mk ii',q)
     q=re.sub(r'\b(?:attrition|helix|impact) (one|two|three|four|five|six)\b',lambda m:numbers(m[0]),q)
@@ -31,8 +31,8 @@ def calc(q):
     if not re.search(r'\b(break|crack|fracture|rock|mass|kg|resistance)\b',q):return
     if re.search(r'\b(modules?|gadgets?|rieger|surge|sabir|multiple lasers)\b',q):
         return dict(text='I can estimate one unmodified laser at a time. Please give mass and base resistance without modules or gadgets.',hits=[])
-    mass=re.search(r'(?![a-z0-9.])(\d+(?:\.\d+)?)\s*(k\b|thousand\b)?(?=\s|$)',re.sub(r'(\d)kg\b',r'\1 kg',q))
-    vals=list(re.finditer(r'(?![a-z0-9.])(\d+(?:\.\d+)?)\s*(k\b)?(?=\s|%|kg|$)',q))
+    mass=re.search(r'(?<![a-z0-9.])(\d+(?:\.\d+)?)\s*(k\b|thousand\b)?(?=\s|$)',re.sub(r'(\d)kg\b',r'\1 kg',q))
+    vals=list(re.finditer(r'(?<![a-z0-9.])(\d+(?:\.\d+)?)\s*(k\b)?(?=\s|%|kg|$)',q))
     large=next((a for a in vals if float(a[1])>=100 or a[2]),None)
     if not large:return dict(text='What are the mass in kilograms and base resistance in percent?',hits=[])
     m=float(large[1])*(1000 if large[2] else 1)
