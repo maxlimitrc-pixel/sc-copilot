@@ -44,6 +44,7 @@ Cargo / Trade
 
 
 
+
 Combat
 
     • Aegis Gladius — best solo dogfighter (aUEC). ~2,260,000 aUEC.
@@ -94,6 +95,7 @@ hotspot
  Savrilium             Legendary       150k                        Breaker Stations Large Geode (Nyx) 100%
 
  Riccite               Epic            66k–84k                     Akiro Cluster (Pyro) 10%
+
 
 
 
@@ -158,6 +160,7 @@ Saldynium 34M Legendary (Hathor Caves 15.8%).
 
 
 
+
 Ore quality
 
 Each ore spawns at quality 245–1000 (since Alpha 4.7). Store-bought baseline ≈ 500; crafting sweet-spot
@@ -209,6 +212,7 @@ Quantainium (Raw) top sell 54,996 aUEC/SCU @ MIC-L5.
 
 
 
+
 3. WEAPONS & EQUIPMENT
 
 The source master reference is mining/trade-focused and does NOT contain a full weapon damage/fire-
@@ -257,6 +261,7 @@ Black market / stolen & illegal cargo
     • Illegal goods example: Osoian Hides buy 283,500 @ Golden Riviera (Pyro) → sell 870,000 @ Devlin
       Scrap (Stanton NQA) = +586,500/SCU. Contracted hauling cargo CANNOT be sold — deliver it for
       the mission.
+
 
 
 
@@ -361,6 +366,7 @@ Executive Hangar (Pyro, PVP).
  4. Ore "sell" values are base NPC terminal rates; live market prices fluctuate. All aUEC prices drift per
     patch/shard.
  5. No community site can connect to an RSI account (no public RSI OAuth API).
+
 
 
 
@@ -496,6 +502,7 @@ Patch               Change
 
 5.0 PTU (Dec        Wave 3 armor adjustments (specific F7A values unconfirmed)
 2026)
+
 
 
 
