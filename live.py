@@ -148,8 +148,7 @@ def commands(path):
             data=f.read(8192)
             if not data:time.sleep(.08);continue
             lines=(tail+data.replace(b'\0',b'')).split(b'\n');tail=lines.pop()
-            if len(tail)>200:tail=b'?'
-            if not lines:continue
+            if len(tail)>200:tail=b'?'            if not lines:continue
             lag=time.time()-os.fstat(f.fileno()).st_mtime
             if lag>2 or len(data)==8192:
                 f.seek(0,2);tail=b'';yield 'stale request';continue
@@ -167,8 +166,8 @@ try {$s.Speak([Text.Encoding]::UTF8.GetString([Convert]::FromBase64String([Conso
 def named_alert(msg):
     for side in ('Left','Centre','Right'):
         if msg=='Possible party icon, screen '+side+'. Identity unknown.':return 'Scout Marker '+side
-    if msg=='party icon not found in view.':return 'Scout Marker Lost'
     if msg=='party icon uncertain. Verify visually.':return 'Scout Marker Uncertain'
+    if msg=='party icon not found in view.':return 'Scout Marker Lost'
 def feedback(q):
     if q in ('check','lock') or q in PILOT:return None
     text=q.removeprefix('pilot ')
