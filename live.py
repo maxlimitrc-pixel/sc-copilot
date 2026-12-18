@@ -148,7 +148,8 @@ def commands(path):
             data=f.read(8192)
             if not data:time.sleep(.08);continue
             lines=(tail+data.replace(b'\0',b'')).split(b'\n');tail=lines.pop()
-            if len(tail)>200:tail=b'?'            if not lines:continue
+            if len(tail)>200:tail=b'?' if len(tail)>200 else tail
+            if not lines:continue
             lag=time.time()-os.fstat(f.fileno()).st_mtime
             if lag>2 or len(data)==8192:
                 f.seek(0,2);tail=b'';yield 'stale request';continue
