@@ -1,3 +1,23 @@
+HANDS-FREE START   /   WINDOWS
+Extract the whole ZIP to a permanent writable folder. Install Python
+3.12 and configure your microphone as described in Knowledge-Guide.txt.
+Run Install-Nova-Hotkey.cmd once on the PC with your headset.
+Press Ctrl+Alt+N once per session and wait for "Copilot ready".
+The first launch builds the index. The console may be minimized.
+Say "Nova, compare Gladius and Arrow." Wait for the reply.
+Say "Nova, repeat." Say "Nova, stop listening" to exit.
+
+This starts continuous Windows dictation filtered by Nova or Copilot.
+Missed or false activations are possible. Wiki and Ollama stay off.
+For optional lookup settings use Flight-Voice.cmd instead.
+Voice questions and reports only. No game inputs.
+
+If the game intercepts the shortcut, launch before playing or double-click
+Nova.cmd. Run Nova.cmd directly to see errors. To change the key, right-
+click SC Copilot Nova on the desktop and open Properties > Shortcut.
+Delete that desktop shortcut to uninstall the hotkey. If you move the
+folder, delete the shortcut and rerun the installer.
+
 SC COPILOT 0.4    /    FLIGHT REFERENCE
 December 18, 2026 • Personal-use prototype
 
