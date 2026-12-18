@@ -40,10 +40,10 @@ QUICK START ON THE PC WITH YOUR HEADSET
    local llama3.1:8b model. It can paraphrase imperfectly. Use the
    default direct answers for numeric lookups. No paid API is required.
 4. Wait for the ready message. Leave the console running and launch the
-   game. If you use WAKE, try "Nova, where can I mine gold in Stanton?"
-   Then "Nova, where can I sell it?" For hotkey mode, omit Nova.
-5. Say "Repeat", "Source", "Next result" or "Clear subject". In wake
-   mode prefix each with Nova. "Stop listening" closes the process.
+   game. If you use WAKE, try “Nova, where can I mine gold in Stanton?”
+   Then “Nova, where can I sell it?” For hotkey mode, omit Nova.
+5. Say “Repeat”, “Source”, “Next result” or “Clear subject”. In wake
+   mode prefix each with Nova. “Stop listening” closes the process.
    Switch to push-to-talk when using other voice apps to avoid overlap.
 
 You can run this without the two-PC dashboard. For game readings start
@@ -81,9 +81,9 @@ source filter for ambiguity. The assistant cannot know unreported stock,
 future patches, live enemy positions or what another player intends.
 
 MINING EXAMPLES
-"Can my Helix one break a twelve thousand kilogram rock?"
-The assistant should ask for base resistance. Say "Resistance 25 percent."
-Or "Which heads can break a 12000 kg rock at 25 percent resistance?"
+“Can my Helix one break a twelve thousand kilogram rock?”
+The assistant should ask for base resistance. Say “Resistance 25 percent.”
+Or “Which heads can break a 12000 kg rock at 25 percent resistance?”
 Include Prospector or MOLE to restrict standard head classes. Name one
 head and explicitly say adjusted resistance if the scan has already
 included that laser. Omit adjusted only for base resistance. A head's
@@ -105,7 +105,7 @@ signatures require visual verification. Abundance estimates are not
 coordinates or a guarantee of finding a deposit.
 
 SEARCH AND MAINTENANCE
-Run Demo.cmd alone for a synthetic dashboard test. Type "Ask" before a
+Run Demo.cmd alone for a synthetic dashboard test. Type “Ask” before a
 question on the bridge. Expand Knowledge base for filters, a local
 model toggle, online fallback and evidence. Ask is always a read-only
 lookup. The browser's original action controls are separate.
