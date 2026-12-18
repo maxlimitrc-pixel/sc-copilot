@@ -1,0 +1,309 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>SC Copilot • Crew</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:4vh 4vw;max-width:1280px;background:radial-gradient(ellipse at top left,#103447,transparent 60%),#060d14;color:#dcecf4;font:16px system-ui}header,form,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between}h1{letter-spacing:4px;font-size:22px}b,small,label{font: bold 12px monospace;color:#6fdfed;letter-spacing:1px}section,article{border:1px solid #264553;border-radius:12px;background:#0c1924;padding:18px;margin:16px 0}button,select,input{background:#102737;color:#dbf6ff;border:1px solid #356072;padding:12px;border-radius:7px;font:inherit;min-width:0;max-width:100%}button{cursor:pointer}button:hover,.selected{border-color:#68f3fd;background:#183e4c}button:disabled{opacity:.5}strong{color:#ffbd73;font:14px monospace}#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:9px}#cards button{text-align:left;line-height:1.8}#cards span{display:block;font-size:20px;font-weight:600}#q{flex:1;min-width:170px}#send{background:#69e7ed;color:#061018;font-weight:bold}#reply{font-size:21px;line-height:1.45}p{line-height:1.55}label input,label select{display:block;margin:6px 0;width:150px;font:15px system-ui}#log{color:#9fb7ca;font:14px/1.9 monospace;white-space:pre-line}summary{cursor:pointer}#mode{color:#ffbe77} [hidden]{display:none!important}
+#values{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:9px;margin:16px 0}
+#values div{border-left:2px solid #266479;padding-left:10px;overflow-wrap:anywhere}
+#values span{display:block;margin-top:5px;font-size:17px}
+#feed{background:#0b202b}#source{margin-left:auto}
+#feed button{padding:6px 12px;font-size:14px}
+#feed p{margin-bottom:0}#feed small{color:#93b9ca}
+@media(max-width:560px){#cards{grid-template-columns:1fr 1fr}body{padding:10px}}
+#raw,#saved{white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;overflow:auto;font:14px/1.7 monospace}#warnings{color:#ff997c}
+#tools details{padding:11px 0;border-bottom:1px solid #254150}#tools summary{color:#92dbed}
+#orders div{margin-top:7px}#primary{font-size:15px;color:#add6e7}#values{margin-top:7px}
+#knowledge{border:1px solid #2c596c;background:#0b1c29;border-radius:12px;margin:14px 0;padding:16px}
+#knowledge summary{font-weight:600;color:#76eafa}
+#knowledge small{font-size:12px;letter-spacing:.3px}
+#knowledge select,#knowledge button{font-size:14px;padding:8px}
+#findings,#coverage{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:10px;max-height:375px;overflow:auto;margin-top:8px}
+#findings div{background:#102937;border-radius:8px;padding:12px;overflow-wrap:anywhere}
+#findings p{font-size:14px;margin:4px 0;color:#c3d9e4}
+#knowledge a{display:block;color:#84e8ee;margin:6px 0;font-weight:bold}
+#size{color:#c2d8e4;margin-left:10px}#knowledge label{display:flex;align-items:center}
+</style>
+<header><h1><b>◈ ╱╱</b> SC COPILOT <small>0.4</small></h1><strong id=mode></strong></header>
+<small>FLEET &nbsp; / &nbsp; DUAL SENSOR LINK</small>
+<section id=feed><div class=row><b>ALT &nbsp; / &nbsp; PC 02</b><strong id=source>OFFLINE</strong></div>
+<p id=primary></p><strong id=warnings></strong><div id=values></div><div id=reports class=row></div><p><strong id=arm></strong></p><p><small id=note></small></p></section>
+<small>CAPITAL SHIP &nbsp; / &nbsp; SIMULATED CREW ORDERS</small>
+<section><div class=row><b id=station></b><strong id=alert></strong></div><p id=reply aria-live=polite></p>
+<div id=controls>
+<form><input id=q maxlength=250 placeholder="Ask where to sell Gold" aria-label="Command"><button id=send>Transmit</button><button type=button id=mic>Talk</button><button type=button id=sound>Audio on</button></form>
+<p class=row id=buttons></p><small id=hint>Select a crew member or say their name first. Start a knowledge question with “Ask”.</small></div></section>
+<details id=knowledge><summary>Knowledge base <small id=size></small></summary>
+<p>Type or say “Ask” followed by a question in the command bar above. Filters apply to your next searches. Prices reflect past reports.</p>
+<div class=row><select id=sourcePick aria-label="Source"><option value="-1">All sources</option></select><select id=typePick aria-label="Record type"><option value="">Automatic category</option></select><button id=clearPick>Reset filters</button><label><input type=checkbox id=ollama style="width:auto">Summarize with local Ollama</label><label><input type=checkbox id=online style="width:auto">Send missed questions to Star Citizen Wiki</label><button id=forget>Clear subject</button></div>
+<p id=try class=row></p><b id=evidence></b><div id=findings></div>
+<details><summary>Source coverage</summary><p>Counts exclude directory links. A linked resource may require its own interactive site. Source editions differ. See Knowledge-Guide.txt.</p><div id=coverage></div></details>
+</details><div id=cards></div>
+<article id=tools>
+<details><summary>Inspect sensors • <span id=count></span></summary><p><input id=filter placeholder="Filter by field or PC"></p><pre id=raw></pre></details>
+<div id=localTools>
+<details><summary>Voice reports and warnings</summary><p>Select a report or start a spoken order with Main or Alt. Use a crew name first to pick the speaker.</p><div class=row id=more></div>
+<p class=row><label><input style="display:inline;width:auto" id=notify type=checkbox> Speak new alerts</label> Shields below <select id=limit><option>10</option><option>20</option><option>30</option><option>40</option><option>50</option><option>60</option></select>% • Health below 40% • Oxygen below 20%</p>
+<div class=row><input id=phrase maxlength=65 placeholder="Your own phrase"><select id=target></select><button id=aliasSave>Save phrase</button><button id=aliasDelete>Remove phrase</button></div><p id=saved></p></details>
+<details><summary>Blueprint checklist and refinery timers</summary><p>Local manual entries. Leave minutes blank for a blueprint or material. Enter minutes for a refinery order.</p><div class=row><input id=item placeholder="Item or station" maxlength=70><input type=number id=mins placeholder="Minutes" min=0><button id=addJob>Add entry</button></div><small id=jobHint></small><div id=orders></div></details>
+</div></article><article id=settings><details><summary>Edit selected crew member</summary><p class=row id=fields></p><button id=save>Save profile</button> <button id=add>Add station</button> <span id=message></span></details></article>
+<article><b>BRIDGE LOG &nbsp; / &nbsp; HISTORY</b><p id=log></p></article>
+<script>
+const $=id=>document.getElementById(id), mirror=location.host!=='127.0.0.1:8741',synth=window.speechSynthesis;
+const units={Ship:'',Hull:'%',Shields:'%',Speed:' m/s',Activity:'',Health:'%',Pulse:' bpm',Oxygen:'%',Marker:''}
+const suffix={...units,Outside:' °C',ETA:' seconds',Remaining:' m',Ping:' ms',GPU:' ms',VRAM:' MB',Budget:' MB',Loss:'%',Balance:' aUEC','Hunger gauge':'%','Thirst gauge':'%'}
+let feed=null,primary=null,seen=0
+function fresh(main=false){return performance.now()-seen<3500?(main?primary:feed):null}
+const reports={
+'ship report':['Ship','Hull','Shields','Speed'],
+'medical report':['Health','Pulse','Oxygen','Activity'],
+'marker report':['Marker'],
+'shield report':['Shields','Lowest reported face','Shield generators','Emitters'],
+'flight report':['Mode','Speed','Gear','Landed','VTOL','Boost','Lights'],
+'fuel report':['Hydrogen raw','Quantum fuel raw','Boost raw'],
+'power report':['Plants','Engines','Weapons','Coolers','Life support','Sensors','Gravity generators'],
+'quantum report':['Travel','Destination','ETA','Remaining','Spooled','Calibration ratio','Spool ratio'],
+'location report':['Location','Jurisdiction','Armistice'],
+'mission report':['Mission','Giver','Objective','Completed','Total'],
+'weapons report':['Preset','Loadout','Gimbals locked','Staggered fire','Decoy','Noise'],
+'crew report':['Activity','Seat role','Seat','Operator'],
+'environment report':['Outside','Breathable','Radiation','Gravity','Pressure'],
+'suit report':['Health','Oxygen','Hunger gauge','Thirst gauge','Body temperature raw','Intoxication'],
+'systems report':['Warnings','Event','Doors','Locks'],
+'performance report':['FPS','Server FPS','GPU','Ping','Loss','VRAM','Budget'],
+'altitude report':['Altitude','Radar altitude','Vertical speed','Heading'],
+'account report':['Balance','Crime stat'],
+'identity report':['Ship','Maker','Type','Seat role'],
+'engine report':['Engines','Boost','Coolers'],
+'landing report':['Gear','Landed','Radar altitude','Vertical speed','VTOL']}
+const aliases={'where am i':'location report','how are my shields':'shield report','how fast are we going':'read speed','what is my speed':'read speed','check my vitals':'medical report','what is my objective':'mission report','where are we going':'quantum report','check fuel':'fuel report','how much oxygen do i have':'read oxygen','are the engines on':'engine report','are my engines on':'engine report','check landing gear':'landing report','are we ready to land':'landing report','what is my altitude':'altitude report','check weapons':'weapons report','check power':'power report','check systems':'systems report','where is my alt':'alt location report','where is my main':'main location report','compare ships':'fleet report','compare shields':'fleet report','who has the weakest shields':'fleet report'}
+const dept={'ship report':0,'fleet report':0,'medical report':3,'suit report':3,'power report':4,'engine report':4,'systems report':4,'weapon report':2,'weapons report':2,'marker report':5,'flight report':1,'landing report':1,'shield report':10,'location report':8,'quantum report':8,'mission report':11,'altitude report':1,'fuel report':4,'environment report':5,'performance report':4}
+const format=(k,x)=>k+' '+(typeof x==='boolean'?(x?'yes':'no'):x)+(suffix[k]||'')
+function report(q,main=false){
+ const r=fresh(main),who=main?'Main':'Alt'
+ if(!r)return who+' sensor offline. No current readings.'
+ if(q.startsWith('read field ')){
+ const term=q.slice(11),found=Object.entries(r.raw||{}).filter(([k])=>clean(k.replaceAll('_',' ')).includes(term))
+ return who+(r.demo?' demo. ':'. ')+(found.length===1?found[0].join(' '):found.length?'Several matches. Use a longer field name.':'No matching field.')
+ }
+ let keys=q.startsWith('read ')?Object.keys(r.values).filter(k=>k.toLowerCase()===q.slice(5)):reports[q]
+ let data=keys.filter(k=>r.values[k]!=null).map(k=>format(k,r.values[k]))
+ return who+(r.demo?' demo. ':'. ')+(data.length?data.join(', ')+'.':'No current readings for that report.')
+}
+let alerted=new Set()
+function updateFleet(){
+ let rows=[],warnings=[],next=new Set()
+ for(let main of [true,false]){
+  let r=fresh(main),v=r?.values||{},who=main?'Main':'Alt'
+  if(main)$('primary').textContent=!r?'Main offline • optional':(r.demo?'Main demo • ':'Main • ')+(v.Ship||'No ship')+'  /  Hull '+(v.Hull==null?'—':v.Hull+'%')+'  /  Shields '+(v.Shields==null?'—':v.Shields+'%')
+  for(let [k,x] of Object.entries({...v,...r?.raw}))rows.push(who+'   /   '+format(k,x))
+  for(let [k,n] of [['Shields',Number($('limit').value)],['Health',40],['Oxygen',20]]){
+    if(v[k]!=null&&v[k]<n){
+      let id=who+k+r.demo;next.add(id)
+      let t=who+(r.demo?' demo':'')+' • '+k+' below '+n+'%'
+      warnings.push(t)
+      if(!mirror&&!alerted.has(id)&&$('notify').checked&&!busy&&!$('mic').disabled)speak(t)
+    }
+  }
+ }
+ alerted=next;$('warnings').textContent=warnings.join('  /  ')
+ $('count').textContent=rows.length+' readings and raw fields'
+ let term=$('filter').value.toLowerCase()
+ $('raw').textContent=rows.filter(x=>x.toLowerCase().includes(term)).join('\n')||'No matching readings.'
+}
+async function poll(){
+ const get=async path=>{try{let r=await fetch(path,{headers:{'X-Key':location.hash.slice(1)},signal:AbortSignal.timeout(2000)});return r.ok?await r.json():null}catch{return null}}
+ ;[feed,primary]=await Promise.all([get('/readings'),get('/main')]);seen=performance.now()
+ display();updateFleet();setTimeout(poll,850)
+}
+$('filter').oninput=updateFleet
+$('limit').value=localStorage.shieldLimit||30
+$('limit').onchange=()=>{localStorage.shieldLimit=$('limit').value;updateFleet()}
+$('notify').onchange=()=>{alerted.clear();updateFleet()}
+let personal=JSON.parse(localStorage.phrases||'{}')
+const clean=t=>t.toLowerCase().replace(/[^a-z0-9 ]/g,' ').trim().replace(/ +/g,' ')
+function listPhrases(){
+ $('saved').textContent=Object.entries(personal).map(([k,v])=>k+' → '+v).join('   /   ')||'No custom phrases.'
+}
+for(let q of Object.keys(reports))$('target').add(new Option(q,q))
+$('aliasSave').onclick=()=>{
+ let k=clean($('phrase').value)
+ if(!k||k in aliases||k in reports||/^(ship lights|ask |main |alt |read |follow|cover|hold |battle|stand down|refinery|fleet)/.test(k))return $('saved').textContent='Choose another phrase.'
+ personal[k]=$('target').value;localStorage.phrases=JSON.stringify(personal);listPhrases()
+}
+$('aliasDelete').onclick=()=>{delete personal[clean($('phrase').value)];localStorage.phrases=JSON.stringify(personal);listPhrases()}
+listPhrases()
+let work=JSON.parse(localStorage.drillWork||'[]')
+function jobs(){
+ let due=false
+ $('orders').replaceChildren(...work.map((j,i)=>{
+  let d=make('div'),b=make('button'),a=make('span');d.className='row'
+  let left=Math.ceil((j.end-Date.now())/60000)
+  if(j.end&&left<=0&&!j.told){j.told=true;due=true}
+  a.textContent=(j.end?(left<=0?'READY':left+' min'):(j.done?'Collected':'Wanted'))+' • '+j.name
+  if(!j.end){let tick=make('input');tick.type='checkbox';tick.checked=j.done;tick.onchange=()=>{j.done=tick.checked;jobs()};d.append(tick)}
+  b.textContent='Remove';b.onclick=()=>{work.splice(i,1);jobs()};d.append(a,b);return d
+ }))
+ if(due&&!busy&&$('notify').checked)speak('Refinery timer complete.')
+ if(!mirror)localStorage.drillWork=JSON.stringify(work)
+}
+$('addJob').onclick=()=>{
+ let name=$('item').value.trim(),m=Number($('mins').value)
+ if(!name||!Number.isInteger(m)||m<0||m>525600)return $('jobHint').textContent='Enter a name and zero to 525600 whole minutes.'
+ work.push({name,end:m?Date.now()+60000*m:0,done:false});$('item').value='';$('jobHint').textContent='Saved locally.';jobs()
+}
+function workReport(ref){
+ let list=work.filter(j=>ref?j.end:!j.end&&!j.done)
+ return list.map(j=>j.name+(ref?(j.end<=Date.now()?' ready':' '+Math.ceil((j.end-Date.now())/60000)+' minutes left'):'')).join(', ')||'No pending entries on this PC.'
+}
+function display(){
+ let r=fresh(),v=r?.values||{}
+ $('arm').textContent=r?.demo?'Lights test • simulated':r?.armed?(v.Ship?'Lights control opted in • requires supported ship':'Lights armed • waiting for ship'):'Lights control off'
+ $('source').textContent=!r?'OFFLINE':r.demo?'DEMO • SYNTHETIC':Object.keys(v).length?'PC 02 • SENSOR':'CONNECTED • WAITING'
+ $('source').style.color=r&&!r.demo&&Object.keys(v).length?'#70f6bd':'#ffbe77'
+ $('values').replaceChildren(...Object.keys(units).map(k=>{let d=make('div'),l=make('small'),a=make('span');l.textContent=k.toUpperCase();a.textContent=v[k]==null?'—':v[k]+units[k];d.append(l,a);return d}))
+ $('note').textContent=!r?'Start Sensor.cmd and enter the code printed on PC 1.':r.demo?'Training data only. Switch Sensor.cmd to live mode to read the game.':'Dashes mean unavailable. Marker position is a visual match, not player identification.'
+}
+let roster=['Nova|Commander|Bridge|Precise','Rex|Major|Helm|Veteran','Jax|Lieutenant|Gunnery|Witty','Sera|Doctor|Medical|Warm','Vex|Chief|Engineering|Dry','Kai|Ensign|Sensors|Energetic','Echo|Sergeant|Security|Precise','Atlas|Chief|Cargo|Veteran','Luna|Lieutenant|Navigation|Warm','Ash|Corporal|Hangar|Dry','Orion|Captain|Shields|Precise','Iris|Lieutenant|Comms|Energetic'].map(v=>{let [name,rank,role,style]=v.split('|');return {name,rank,role,style,voice:'Default',state:'Ready'}})
+if(!mirror)try{for(let c of JSON.parse(localStorage.profiles||'[]'))roster[c.index]={...c,state:'Ready'}}catch{}
+let s={roster,i:0,alert:'Standby',reply:'Bridge online. Select a station or address a crew member by name.',log:[]},audio=true,voices=[],busy=false
+const crew=()=>s.roster[s.i],make=t=>document.createElement(t)
+async function post(url,v){let r=await fetch('/'+url,{method:'POST',headers:{'X-Bridge':'1'},body:JSON.stringify(v)});if(!r.ok)throw Error();return r.json()}
+function draw(){
+ $('alert').textContent=s.alert.toUpperCase();$('station').textContent=crew().role+' / '+crew().name;$('reply').textContent=s.reply;$('log').textContent=s.log.join('\n')||'Awaiting orders.'
+ $('cards').replaceChildren(...s.roster.map((c,i)=>{let b=make('button');for(let [t,v] of [['small',c.role.toUpperCase()],['span',c.name],['div',c.rank],['strong',c.state]]){let a=make(t);a.textContent=v;b.append(a)}b.className=i===s.i?'selected':'';b.onclick=()=>{if(!mirror&&!busy){s.i=i;s.reply=c.rank+' '+c.name+' selected.';draw();edit()}};return b}))
+ if(!mirror)post('state',s).catch(()=>$('mode').textContent='HOST DISCONNECTED')
+}
+function edit(){
+ $('fields').replaceChildren()
+ for(let k of ['name','rank','role','style','voice']){
+ let options=k==='style'?['Precise','Warm','Dry','Energetic','Veteran','Witty']:k==='voice'?Array.from(new Set(['Default',crew().voice,...voices.map(v=>v.name)])):null
+ let field=make(options?'select':'input');field.id='f'+k;if(options)options.forEach(v=>field.add(new Option(v,v)));else field.maxLength=32
+ field.value=crew()[k];let label=make('label');label.textContent=k.toUpperCase();label.append(field);$('fields').append(label)}
+ $('message').textContent=''
+}
+function persist(){localStorage.profiles=JSON.stringify(s.roster.map((c,index)=>({...c,index})));draw();edit()}
+$('save').onclick=()=>{let c={...crew()};for(let k of ['name','rank','role','style','voice'])c[k]=$('f'+k).value.trim()
+if(!c.rank||!c.role||! /^[a-z]+$/i.test(c.name)||s.roster.some(a=>a!==crew()&&a.name.toLowerCase()===c.name.toLowerCase()))return $('message').textContent='Use a unique single-word name, rank and station.'
+Object.assign(crew(),c);s.reply='Profile saved.';persist()}
+$('add').onclick=()=>{let n='Crew';while(s.roster.some(c=>c.name.toLowerCase()===n.toLowerCase()))n+='X';s.i=s.roster.push({...crew(),role:'Reserve',name:n,state:'Ready'})-1;s.reply='Edit your new station below.';persist()}
+function speak(t){if(!synth||!audio)return;synth.cancel();let u=new SpeechSynthesisUtterance(t);u.voice=voices.find(v=>v.name===crew().voice)||null;u.rate=({Energetic:1.15,Warm:.93,Veteran:.9})[crew().style]||1;synth.speak(u)}
+let contextTopic='',pendingQuestion='',recentAnswer=null
+$('forget').onclick=()=>{contextTopic='';pendingQuestion='';recentAnswer=null;$('findings').replaceChildren();$('evidence').textContent='Subject cleared.'}
+function showEvidence(answer){
+ contextTopic=answer.topic||contextTopic
+ pendingQuestion=answer.pending||''
+ recentAnswer=answer
+ $('findings').replaceChildren()
+ $('evidence').textContent=answer.mode||(answer.hits.length?'Local calculation':'Search')
+ for(let d of answer.hits){
+  let card=make('div'),top=make('small'),link=make('a'),part=make('p')
+  top.textContent=d.source+'   /   '+d.kind+'   /   '+d.ver
+  link.textContent=d.title
+  if(d.url.startsWith('https://')){link.href=d.url;link.target='_blank';link.rel='noopener noreferrer'}
+  part.textContent=d.body
+  card.append(top,link,part);$('findings').append(card)
+ }
+ $('knowledge').open=true
+}
+async function setupKnowledge(){
+ $('knowledge').hidden=mirror
+ if(mirror)return
+ try{
+ const info=await post('catalog',{})
+ $('size').textContent=info.total.toLocaleString()+' records • UEX snapshot '+info.date
+ for(let src of info.sources){
+  $('sourcePick').add(new Option(src.name+' · '+(src.rows||'links only'),src.id))
+  let a=make('a');a.textContent=src.name+'  /  '+(src.rows||'links only')
+  if(src.url){a.href=src.url;a.target='_blank';a.rel='noopener noreferrer'}
+  $('coverage').append(a)
+ }
+ for(let [kind,num] of Object.entries(info.groups))$('typePick').add(new Option(kind+' · '+num,kind))
+ }catch{$('size').textContent='Index unavailable'}
+ for(let q of ['Compare Gladius and Arrow','Where to mine Quantainium','Scan 17140','Where to buy a Prospector','Wikelo Golem','Omnisky III Cannon blueprint']){
+  let b=make('button');b.textContent=q;b.onclick=()=>{$('sourcePick').value='-1';$('typePick').value='';run('ask '+q)};$('try').append(b)
+ }
+ $('clearPick').onclick=()=>{$('sourcePick').value='-1';$('typePick').value=''}
+}
+setupKnowledge()
+
+async function run(raw){
+ if(busy||mirror||!raw.trim())return
+ raw=raw.replace(/(\d),(?=\d{3}\b)/g,"$1")
+ let q=raw.toLowerCase().replace(/[^a-z0-9 ]/g,' ').trim().replace(/ +/g,' ')
+ let i=s.roster.findIndex(c=>q.startsWith(c.name.toLowerCase()+' '));if(i>=0){s.i=i;q=q.slice(crew().name.length+1);edit()}
+ if(Object.hasOwn(personal,q))q=personal[q]
+ if(Object.hasOwn(aliases,q))q=aliases[q]
+ let main=q.startsWith('main ')
+ if(main||q.startsWith('alt ')){
+  let rest=q.slice(main?5:4)
+  if(Object.hasOwn(personal,rest))rest=personal[rest]
+  if(Object.hasOwn(aliases,rest))rest=aliases[rest]
+  if(Object.hasOwn(reports,rest)||rest.startsWith('read '))q=rest
+ }
+ if(i<0&&Number.isInteger(dept[q])&&s.roster[dept[q]]){s.i=dept[q];edit()}
+ let c=crew(),reply='',lead=({Warm:"I'm with you, Captain.",Dry:"As expected.",Precise:"Copy.",Veteran:"Aye, skipper.",Witty:"You got it, boss.",Energetic:"On it, Captain!"})[c.style]
+ if(q==='ship lights on'||q==='ship lights off'){
+    lead='';busy=true;reply='No confirmation. Check the ship before retrying.'
+    try{
+      let id=await post('lights',q)
+      $('reply').textContent='Waiting for PC 2…'
+      for(let n=0;n<35;n++){
+        await new Promise(done=>setTimeout(done,250))
+        if(fresh()?.receipt?.[0]===id){reply=q+' — '+feed.receipt[1];break}
+      }
+    }catch{reply='Lights unavailable. Check sensor, ship and permission on PC 2.'}
+    finally{busy=false}
+ }
+ else if(Object.hasOwn(reports,q)||q.startsWith('read '))reply=report(q,main)
+ else if(q==='fleet report'){
+ reply=report('ship report',true)+' '+report('ship report')
+ let m=fresh(true),a=fresh(false)
+ if(m&&a&&m.demo===a.demo&&m.values.Shields!=null&&a.values.Shields!=null)reply+=' '+(m.values.Shields===a.values.Shields?'Equal shields.':(m.values.Shields<a.values.Shields?'Main':'Alt')+' has lower shields.')
+ }
+ else if(q==='refinery report'||q==='blueprint report')reply=workReport(q==='refinery report')
+ else if(q==='battle stations'||q==='stand down'){let on=q==='battle stations';s.alert=on?'General quarters':'Standby';s.roster.forEach(a=>a.state=on?'At station':'Ready');reply=s.roster.length+' simulated stations reporting. '+s.alert+'.'}
+ else if(['follow me','hold position','cover me'].includes(q)){c.state=({'follow me':'Following','hold position':'Holding','cover me':'Covering'})[q];reply=c.state+' in the crew drill.'}
+ else if(['status','status report','report'].includes(q))reply=c.rank+' '+c.name+', '+c.role+'. '+c.state+'. '+s.alert+'.'
+ else if(q==='repeat answer'&&recentAnswer){reply=recentAnswer.text;lead=''}
+ else if(q.startsWith('ask ')||/^(where|which|who|why|when|how|what|can|compare|wiki|scan|rock|break) /.test(q)||pendingQuestion){
+  const question=raw.trim().replace(new RegExp('^'+(i>=0?c.name+'[, ]+':'')+'(?:ask +)?','i'),'')
+
+  busy=true;lead='';$('reply').textContent='Searching local records…'
+  try{
+   let a=await post('ask',{q:question,topic:contextTopic,pending:pendingQuestion,online:$('online').checked,source:Number($('sourcePick').value),group:$('typePick').value,model:$('ollama').checked})
+   reply=a.text;showEvidence(a)
+  }catch{reply='Search failed. Check the bridge console and local index.'}
+  finally{busy=false}
+ }
+ else {lead='';reply='Unrecognized order. Try status report, follow me, hold position, cover me, battle stations or stand down.'}
+ s.reply=(lead+' '+reply).trim();s.log.unshift(new Date().toLocaleTimeString()+'  '+c.name+' / '+raw+' — '+s.reply);s.log.length=Math.min(12,s.log.length);draw();speak(s.reply)
+}
+$('controls').hidden=$('settings').hidden=mirror
+$('localTools').hidden=mirror
+if(!mirror){
+ jobs();setInterval(jobs,15000)
+ for(let t of [...Object.keys(reports).slice(4),'refinery report','blueprint report']){let b=make('button');b.textContent=t;b.onclick=()=>run(t);$('more').append(b)}
+}
+display();poll()
+ if(mirror)$('reports').hidden=true
+ else for(let t of [...Object.keys(reports).slice(0,4),"fleet report","ship lights on","ship lights off"]){let b=make('button');b.textContent=t[0].toUpperCase()+t.slice(1);b.onclick=()=>run(t);$('reports').append(b)}
+if(mirror){
+ async function sync(){try{let r=await fetch('/state',{headers:{'X-Key':location.hash.slice(1)}});if(!r.ok)throw Error();let data=await r.json();if(!data)throw Error();s=data;draw();$('mode').textContent='PC 02 • READ ONLY'}catch{$('mode').textContent='OFFLINE • CHECK PAIRING LINK'}setTimeout(sync,900)}sync()
+}else{
+ $('mode').textContent='PC 01 • COMMAND'
+ for(let t of ['Status report','Battle stations','Follow me','Hold position','Cover me','Stand down']){let b=make('button');b.textContent=t;b.onclick=()=>run(t);$('buttons').append(b)}
+ document.forms[0].onsubmit=e=>{e.preventDefault();run($('q').value);$('q').value=''}
+ $('mic').onclick=async()=>{if(busy)return;synth?.cancel();$('mic').disabled=true;$('hint').textContent='Listening on the host PC…';try{let t=await post('mic',null);if(!t)throw Error();$('hint').textContent='Heard “'+t+'”';run(t)}catch{$('hint').textContent='No speech detected. Check Windows desktop microphone access and speech language.'}finally{$('mic').disabled=false}}
+ async function hotkey(){
+  try{
+   let r=await fetch('/hotkey',{headers:{'X-Bridge':'1'}})
+   let result=await r.json()
+   if(!result.enabled)return
+   if(result.start&&!busy&&!$('mic').disabled)$('mic').click()
+  }catch{}
+  setTimeout(hotkey,400)
+ }
+ hotkey()
+ $('sound').onclick=()=>{audio=!audio;synth?.cancel();$('sound').textContent=audio?'Audio on':'Audio off'}
+ if(synth){let refresh=()=>{voices=synth.getVoices().filter(v=>v.localService);if(!$('settings').firstElementChild.open)edit()};refresh();synth.onvoiceschanged=refresh}
+ draw();edit()
+}
+</script>
