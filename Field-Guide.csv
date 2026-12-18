@@ -1,4 +1,4 @@
-Field path (1 is the first repeated entry),Wire number path,Values or data class,Sent by default if available
+﻿Field path (1 is the first repeated entry),Wire number path,Values or data class,Sent by default if available
 header.sequence,1.1,scalar,Yes
 header.game_time_unix_ms,1.2,scalar,Yes
 vehicle.state.name,3.2.1,scalar,No
