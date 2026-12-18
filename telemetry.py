@@ -19,6 +19,7 @@ def flatten(msg,path='',private=False):
             elif isinstance(item,str):
                 if item.strip():yield label,item[:180]
             else:yield label,item
+
 def summary(v):
     out={}
     def project(prefix,fields):
