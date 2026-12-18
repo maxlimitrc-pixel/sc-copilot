@@ -1,0 +1,258 @@
+[
+  {
+    "name": "Klein-S1",
+    "size": 1,
+    "watts": 3120,
+    "minimum": 468,
+    "optimal": 45,
+    "maxrange": 135,
+    "slots": null,
+    "mods": {
+      "resistance": -45,
+      "laser_instability": 35,
+      "optimal_charge_window_size": 20,
+      "inert_materials": -30,
+      "all_charge_rates": 30
+    },
+    "url": "https://api.star-citizen.wiki/items/klein-s1-mining-laser",
+    "version": "4.10.3-LIVE.13165946"
+  },
+  {
+    "name": "Klein-S2",
+    "size": 2,
+    "watts": 4350,
+    "minimum": 870,
+    "optimal": 60,
+    "maxrange": 180,
+    "slots": 1,
+    "mods": {
+      "resistance": -45,
+      "laser_instability": 35,
+      "optimal_charge_window_size": 20,
+      "inert_materials": -40,
+      "all_charge_rates": 40
+    },
+    "url": "https://api.star-citizen.wiki/items/klein-s2-mining-laser",
+    "version": "4.10.3-LIVE.13165946"
+  },
+  {
+    "name": "Lancet MH1",
+    "size": 1,
+    "watts": 3120,
+    "minimum": 624,
+    "optimal": 30,
+    "maxrange": 90,
+    "slots": 1,
+    "mods": {
+      "laser_instability": -10,
+      "optimal_charge_window_size": -60,
+      "optimal_charge_rate": 40,
+      "inert_materials": -30,
+      "all_charge_rates": 30
+    },
+    "url": "https://api.star-citizen.wiki/items/lancet-mh1-mining-laser",
+    "version": "4.10.3-LIVE.13165946"
+  },
+  {
+    "name": "Lancet MH2",
+    "size": 2,
+    "watts": 4350,
+    "minimum": 1087.5,
+    "optimal": 45,
+    "maxrange": 135,
+    "slots": 2,
+    "mods": {
+      "laser_instability": -10,
+      "optimal_charge_window_size": -60,
+      "optimal_charge_rate": 40,
+      "inert_materials": -40,
+      "all_charge_rates": 40
+    },
+    "url": "https://api.star-citizen.wiki/items/lancet-mh2-mining-laser",
+    "version": "4.10.3-LIVE.13165946"
+  },
+  {
+    "name": "Impact II",
+    "size": 2,
+    "watts": 4060,
+    "minimum": 1015,
+    "optimal": 60,
+    "maxrange": 180,
+    "slots": 3,
+    "mods": {
+      "resistance": 10,
+      "laser_instability": -10,
+      "optimal_charge_window_size": 20,
+      "optimal_charge_rate": -40,
+      "inert_materials": -40,
+      "all_charge_rates": 40
+    },
+    "url": "https://api.star-citizen.wiki/items/impact-ii-mining-laser-3",
+    "version": "4.10.3-LIVE.13165946"
+  },
+  {
+    "name": "Impact I",
+    "size": 1,
+    "watts": 2600,
+    "minimum": 520,
+    "optimal": 45,
+    "maxrange": 135,
+    "slots": 2,
+    "mods": {
+      "resistance": 10,
+      "laser_instability": -10,
+      "optimal_charge_window_size": 20,
+      "optimal_charge_rate": -40,
+      "inert_materials": -30,
+      "all_charge_rates": 30
+    },
+    "url": "https://api.star-citizen.wiki/items/impact-i-mining-laser",
+    "version": "4.10.3-LIVE.13165946"
+  },
+  {
+    "name": "Helix II",
+    "size": 2,
+    "watts": 4930,
+    "minimum": 1232.5,
+    "optimal": 30,
+    "maxrange": 90,
+    "slots": 3,
+    "mods": {
+      "resistance": -30,
+      "optimal_charge_window_size": -40,
+      "inert_materials": -40,
+      "all_charge_rates": 40
+    },
+    "url": "https://api.star-citizen.wiki/items/helix-ii-mining-laser",
+    "version": "4.10.3-LIVE.13165946"
+  },
+  {
+    "name": "Helix I",
+    "size": 1,
+    "watts": 3900,
+    "minimum": 780,
+    "optimal": 15,
+    "maxrange": 45,
+    "slots": 2,
+    "mods": {
+      "resistance": -30,
+      "optimal_charge_window_size": -40,
+      "inert_materials": -30,
+      "all_charge_rates": 30
+    },
+    "url": "https://api.star-citizen.wiki/items/helix-i-mining-laser",
+    "version": "4.10.3-LIVE.13165946"
+  },
+  {
+    "name": "Pitman",
+    "size": 1,
+    "watts": 3900,
+    "minimum": 780,
+    "optimal": 40,
+    "maxrange": 45,
+    "slots": 2,
+    "mods": {
+      "resistance": 25,
+      "laser_instability": 35,
+      "optimal_charge_window_size": 40,
+      "optimal_charge_rate": -40,
+      "inert_materials": -40,
+      "all_charge_rates": 40
+    },
+    "url": "https://api.star-citizen.wiki/items/pitman-mining-laser",
+    "version": "4.10.3-LIVE.13165946"
+  },
+  {
+    "name": "Hyūn S1",
+    "size": 1,
+    "watts": 3150,
+    "minimum": 630,
+    "optimal": 40,
+    "maxrange": 45,
+    "slots": 2,
+    "mods": {
+      "resistance": 25,
+      "laser_instability": 35,
+      "optimal_charge_window_size": 40,
+      "optimal_charge_rate": -40,
+      "inert_materials": -40,
+      "all_charge_rates": 40
+    },
+    "url": "https://api.star-citizen.wiki/items/mining-laser-gama-hyun-s1",
+    "version": "4.10.3-LIVE.13165946"
+  },
+  {
+    "name": "Hofstede-S1",
+    "size": 1,
+    "watts": 2600,
+    "minimum": 130,
+    "optimal": 45,
+    "maxrange": 135,
+    "slots": 1,
+    "mods": {
+      "resistance": -30,
+      "laser_instability": 10,
+      "optimal_charge_window_size": 60,
+      "optimal_charge_rate": 20,
+      "inert_materials": -30,
+      "all_charge_rates": 30
+    },
+    "url": "https://api.star-citizen.wiki/items/hofstede-s1-mining-laser",
+    "version": "4.10.3-LIVE.13165946"
+  },
+  {
+    "name": "Hofstede-S2",
+    "size": 2,
+    "watts": 4060,
+    "minimum": 406,
+    "optimal": 60,
+    "maxrange": 180,
+    "slots": 2,
+    "mods": {
+      "resistance": -30,
+      "laser_instability": 10,
+      "optimal_charge_window_size": 60,
+      "optimal_charge_rate": 20,
+      "inert_materials": -40,
+      "all_charge_rates": 40
+    },
+    "url": "https://api.star-citizen.wiki/items/hofstede-s2-mining-laser",
+    "version": "4.10.3-LIVE.13165946"
+  },
+  {
+    "name": "Arbor MH1",
+    "size": 1,
+    "watts": 2340,
+    "minimum": 117,
+    "optimal": 60,
+    "maxrange": 180,
+    "slots": 1,
+    "mods": {
+      "resistance": 25,
+      "laser_instability": -35,
+      "optimal_charge_window_size": 40,
+      "inert_materials": -30,
+      "all_charge_rates": 30
+    },
+    "url": "https://api.star-citizen.wiki/items/arbor-mh1-mining-laser",
+    "version": "4.10.3-LIVE.13165946"
+  },
+  {
+    "name": "Arbor MH2",
+    "size": 2,
+    "watts": 2900,
+    "minimum": 145,
+    "optimal": 90,
+    "maxrange": 270,
+    "slots": 2,
+    "mods": {
+      "resistance": 25,
+      "laser_instability": -35,
+      "optimal_charge_window_size": 40,
+      "inert_materials": -40,
+      "all_charge_rates": 40
+    },
+    "url": "https://api.star-citizen.wiki/items/arbor-mh2-mining-laser",
+    "version": "4.10.3-LIVE.13165946"
+  }
+]
