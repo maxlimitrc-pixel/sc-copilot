@@ -1,0 +1,67 @@
+For in-game Q&A, start Flight-Voice.cmd and read Knowledge-Guide.txt.
+The dashboard below is optional.
+
+SC COPILOT   /   0.3     •     FIRST FLIGHT
+Windows 10 or 11, 64-bit Python 3.12 with py launcher and Tcl/Tk.
+Extract the whole ZIP. Close the previous version before starting.
+
+A  Try both ships on one PC
+   Run Demo.cmd. No sensor setup, game, HCS, Spooner or API key needed.
+   Use Talk for one sentence at a time, or type orders. Try these.
+
+   Fleet report                   Compare two simulated ships
+   Nova, main location report     Crusader
+   Luna, alt location report      Hurston
+   Sera, check my vitals          Alt health, pulse and oxygen
+   What is my objective           Training delivery objective
+   Ship lights on                 Simulation only
+
+   Open Voice reports and warnings. Pick a 60% shield threshold.
+   The demo flagship is at 47%. Enable spoken alerts to hear warnings.
+   Save your own phrase for Quantum report and try it.
+   Close the console to stop Demo.cmd before choosing another launcher
+
+B  Pair both computers
+   1. Extract on both PCs. On PC 1 run Start.cmd, press Y then Enter.
+      Leave its console open. Use Start-Hotkey.cmd instead for Ctrl+Alt+F9.
+   2. For a practice run, no sensor packages are needed. For game data,
+      run Setup-Sensor.cmd once on each PC that will read a game.
+   3. On PC 1 run Main-Sensor.cmd. Paste the Main PC local sensor code.
+      Enter D for practice, or press Enter for the local game stream.
+   4. On PC 2 run Sensor.cmd. Enter PC 1's home IPv4 address and then
+      the separate Sensor pairing code. Choose D or live as above.
+      Leave the lights setting blank for read-only. The mirror URL is
+      optional and is NOT the sensor code. Use a trusted private LAN.
+   5. Ask for a fleet report. Main and Alt are labeled separately.
+      Unqualified sensor reports default to Alt. If one disconnects,
+      its readings expire. A report never silently falls back to the other PC.
+      Main is read-only. Only Alt offers experimental lights requests.
+   6. Stop each sensor by closing its terminal. Restarting the bridge
+      generates new codes. Use README.txt for voice setup and connectivity.
+
+C  Know what you are looking at
+   Inspect sensors lists summary values and the incoming raw fields.
+   Type part of a path to narrow the view. Raw values may be unitless.
+   Fuel readings are deliberately unscaled until calibrated for the build.
+   A shield face number is the wire index. It does not imply a direction.
+   Missing booleans and omitted zeroes are unknown. Cached fields expire
+   independently, so data can be a few seconds old during transitions.
+   A field's presence in Field-Guide.csv does not mean the game sends it.
+
+   Shared data may include location, ship, vitals, mission text and network
+   performance. The mirror can read both streams and recent orders. Signed
+   sensor packets are not encrypted. Only use a trusted private network.
+   Player name, ship instance name, selected IDs, balance, crime rating and
+   shard identity are withheld by default. SC_PRIVATE_FIELDS=YES in the
+   sensor process enables all ten excluded paths together. Leave unset
+   unless you want those fields shared with the bridge and its viewers.
+   The raw stream is not saved. Browser profiles, thresholds, custom
+   phrases and manual job lists persist locally on the command PC.
+
+D  Files
+   Commands.txt        Reports, crew controls and examples
+   Field-Guide.csv     179 leaf paths with wire references and defaults
+   Sources.md          Sources, design decisions and missing features
+   README.txt          Detailed two-PC instructions and troubleshooting
+   TESTS.txt           What was and was not tested
+   Verify-Fields.py    Optional synthetic decoder check after sensor setup
