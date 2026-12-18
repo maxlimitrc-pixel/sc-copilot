@@ -61,7 +61,7 @@ def capture():
     def end(e):
         if len(p)==2:p.extend([e.x,e.y]);window.destroy()
     canvas.bind('<Button-1>',begin)
-    canvas.bind('B1-Motion',lambda e:canvas.coords(box,*p,e.x,e.y) if len(p)==2 else None)
+    canvas.bind('<B1-Motion>',lambda e:canvas.coords(box,*p,e.x,e.y) if len(p)==2 else None)
     canvas.bind('<ButtonRelease-1>',end)
     window.bind('<Escape>',lambda e:window.destroy());window.mainloop()
     if len(p)!=4:return
