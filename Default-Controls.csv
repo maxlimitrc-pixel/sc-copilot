@@ -1,0 +1,75 @@
+Phrase,Key,Milliseconds,ActionMap,Action,Activation,HCS snapshot
+Pilot ground step forward,w,350,player,moveforward,hold,same
+Pilot ground step back,s,350,player,moveback,hold,same
+Pilot ground step left,a,300,player,moveleft,hold,same
+Pilot ground step right,d,300,player,moveright,hold,same
+Pilot ground jump,space,90,player,jump,press,same
+Pilot ground toggle crouch,c,90,player,crouch,hold_toggle,same
+Pilot ground go prone,lctrl,90,player,prone,press,same
+Pilot ground lean left,q,650,player,leanleft,hold,same
+Pilot ground lean right,e,650,player,leanright,hold,same
+Pilot ground toggle flashlight,t,90,player,toggle_flashlight,press,same
+Pilot ground wipe visor,lalt+x,90,player,visor_wipe,press,same
+Pilot ground cycle camera,f4,90,player,thirdperson,tap,same
+Pilot ground toggle mobi glass,f1,90,player,mobiglas,press,same
+Pilot ground open map,f2,90,player,v_starmap,press,same
+Pilot ground holster,r,750,player,holster,delayed_press_medium,same
+Pilot ground reload,r,90,player,reload,tap,same
+Pilot ground interact,f,100,player_choice,pc_interaction_mode,context,same
+Pilot ground hold interaction,f,1200,player_choice,pc_interaction_mode,context,same
+Pilot ground inventory,i,90,player_choice,pc_pit_inventory,tap,same
+Pilot ground personal menu,lalt+f,100,player_choice,pc_personal_thought,press,same
+Pilot ground leave seat,y,850,default,pl_exit,context,same
+Pilot space forward,w,300,zero_gravity_eva,eva_strafe_forward,hold,same
+Pilot space backward,s,300,zero_gravity_eva,eva_strafe_back,hold,same
+Pilot space slide left,a,300,zero_gravity_eva,eva_strafe_left,hold,same
+Pilot space slide right,d,300,zero_gravity_eva,eva_strafe_right,hold,same
+Pilot space rise,space,300,zero_gravity_eva,eva_strafe_up,hold,same
+Pilot space descend,lctrl,300,zero_gravity_eva,eva_strafe_down,hold,same
+Pilot space roll left,q,220,zero_gravity_eva,eva_roll_left,hold,same
+Pilot space roll right,e,220,zero_gravity_eva,eva_roll_right,hold,same
+Pilot space brake,x,900,zero_gravity_eva,eva_brake,hold,same
+Pilot space free look,z,1500,zero_gravity_eva,eva_toggle_headlook_mode,hold,same
+Pilot space push off,space,600,zero_gravity_traversal,zgt_launch,hold,same
+Pilot space detach,y,100,zero_gravity_traversal,zgt_detach,press,same
+Pilot flight thrust forward,w,250,spaceship_movement,v_strafe_forward,context,same
+Pilot flight reverse thrust,s,250,spaceship_movement,v_strafe_back,context,same
+Pilot flight strafe left,a,250,spaceship_movement,v_strafe_left,context,same
+Pilot flight strafe right,d,250,spaceship_movement,v_strafe_right,context,same
+Pilot flight rise,space,250,spaceship_movement,v_strafe_up,context,same
+Pilot flight descend,lctrl,250,spaceship_movement,v_strafe_down,context,same
+Pilot flight yaw left,left,180,spaceship_movement,v_yaw_left,context,same
+Pilot flight yaw right,right,180,spaceship_movement,v_yaw_right,context,same
+Pilot flight pitch up,down,180,spaceship_movement,v_pitch_up,context,same
+Pilot flight pitch down,up,180,spaceship_movement,v_pitch_down,context,same
+Pilot flight roll left,q,180,spaceship_movement,v_roll_left,context,same
+Pilot flight roll right,e,180,spaceship_movement,v_roll_right,context,same
+Pilot flight brake,x,900,spaceship_movement,v_space_brake,context,same
+Pilot flight toggle gear,n,90,spaceship_movement,v_toggle_landing_system,tap,same
+Pilot flight toggle vertical mode,k,90,spaceship_movement,v_vtol_toggle,tap,same
+Pilot flight request landing,lalt+n,90,spaceship_movement,v_atc_request,tap,same
+Pilot flight request loading area,ralt+n,90,spaceship_movement,v_atc_loading_area_request,tap,same
+Pilot flight change master mode,b,650,spaceship_movement,v_master_mode_cycle_long,delayed_press,same
+Pilot flight toggle coupled mode,c,90,spaceship_movement,v_ifcs_vector_decoupling_toggle,tap,same
+Pilot flight toggle cruise,lalt+c,90,spaceship_movement,v_ifcs_throttle_swap_mode,context,same
+Pilot flight flight ready,ralt+r,100,spaceship_general,v_flightready,press,same
+Pilot flight free look,z,1500,spaceship_view,v_view_freelook_mode,hold,same
+Pilot flight hold interaction,f,1100,spaceship_view,v_view_interact,context,same
+Pilot flight cycle camera,f4,90,spaceship_view,v_view_cycle_fwd,tap,same
+Pilot flight toggle lights,l,100,lights_controller,v_lights,press,same
+Pilot flight radar ping,tab,600,spaceship_radar,v_invoke_ping,hold,same
+Pilot flight toggle scan,v,90,seat_general,v_toggle_scan_mode,tap,same
+Pilot flight toggle light amplification,ralt+l,90,seat_general,v_light_amplification_toggle,tap,same
+Pilot flight hail target,9,100,spaceship_target_hailing,v_target_hail,tap,same
+Pilot flight unlock target,lalt+t,90,spaceship_targeting,v_target_unlock,tap,same
+Pilot flight cycle hostiles,5,90,spaceship_targeting_advanced,v_target_cycle_hostile_fwd,tap,same
+Pilot flight cycle friendlies,6,90,spaceship_targeting_advanced,v_target_cycle_friendly_fwd,tap,same
+Pilot flight cycle visible,t,90,spaceship_targeting_advanced,v_target_cycle_in_view_fwd,tap,same
+Pilot flight cycle all,7,90,spaceship_targeting_advanced,v_target_cycle_all_fwd,tap,same
+Pilot turret toggle gyro,e,90,turret_movement,turret_gyromode,press,same
+Pilot turret cycle mouse mode,q,90,turret_movement,turret_mouse_mode_cycle,press,same
+Pilot turret next remote,d,90,turret_movement,turret_remote_cycle_next,press,same
+Pilot turret previous remote,a,90,turret_movement,turret_remote_cycle_prev,press,same
+Pilot turret exit remote,y,100,turret_movement,turret_remote_exit,context,same
+Pilot turret recenter,c,650,turret_advanced,turret_recenter,hold_no_retrigger,same
+Pilot turret change position,s,90,turret_advanced,turret_change_position,press,same

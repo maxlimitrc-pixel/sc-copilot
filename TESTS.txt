@@ -1,34 +1,28 @@
-0.4 added checks
-- Offline acceptance script and browser lookups using the packaged data.
-- Local conversational follow-ups and resistance clarification tested in text.
-- Wiki article request and UEX update tested separately over the network.
-- Standalone voice report logic tested against a simulated dashboard.
-- Windows System.Speech, wake prefix, hotkeys, live game, physical PC
-  networking and Ollama output NOT validated here. The results below
-  are software tests using mock data and do not verify gameplay accuracy.
-
-SC Copilot 0.4 • Verification record
-
-Passed on a Linux host with isolated browser sessions and two processes
-- Crew orders, station creation, profile save and reload, mirror refresh.
-- Rejected mirror writes and requests with missing access code.
-- Demo sensor to browser, spoken-style text commands, offline expiry.
-- Mock local gRPC stream to sensor to bridge with health, ship and shields.
-- No outgoing game actions in demo or read-only tests.
-- Listed lights-on request sent once. Unlisted lights-off request withheld.
-- Synthetic marker images with one match, no match and duplicate matches.
-
-- 179 synthetic leaf paths decoded, 169 present under default sharing.
-- Two independent demo sensors, custom phrases, warning thresholds,
-  checklist and timer reports, reload and local sensor disconnect.
-- Single-PC training mode, simulated light acknowledgement and fleet report.
-
-Still requires real hardware validation
-[ ] Windows launchers, installation and private LAN pairing on two PCs.
-[ ] Microphone, Ctrl+Alt+F9, installed voices and optional Ollama answers.
-[ ] Compare actual ship and character readings with the current game HUD.
-[ ] Check screen capture and marker accuracy at your display scale.
-[ ] Verify rules and build support before considering lights control.
-
-The test service implements the same assumed schema as the client. Success
-does not establish compatibility with any live Star Citizen release.
+16:56:25 lights on Read only. No action sent.
+16:56:25 gear up Action absent from game list. Nothing sent.
+16:56:25 lights on Game accepted lights on. Check the result.
+16:56:25 lights on Too soon. No action sent.
+16:56:25 lock Actions locked until receiver restart.
+16:56:25 lights on Read only. No action sent.
+Passed local gRPC, pairing, single submission, read-only, refusal, cooldown, lock, history and batch lock.
+16:56:26 find party Possible party icon, screen Left. Identity unknown.
+16:56:26 find party party icon uncertain. Verify visually.
+16:56:26 find party party icon not found in view.
+16:56:26 gear up Visual reports only. 1 icons selected.
+Visual checks passed.
+Passed five named VoiceAttack decisions and rejection of unrelated text.
+16:56:26 proximity report Proximity warning. major flashing. Check flight path.
+16:56:26 navigation report Destination Seraphim. ETA 25.0 seconds
+16:56:26 turret report Turret detected. Light amplification on. 1 ready of 1 reporting.
+16:56:26 gear up Read only telemetry mode.
+16:56:27 navigation report Telemetry stale. No report.
+PASS authenticated stream reports, stopped stream, colour and same-side mismatches
+PASS synthetic badge comparisons, blank image, conflicting references, changing target
+16:56:28 pilot ground step forward Practice requested. ground step forward.
+16:56:28 pilot space rise Star Citizen must be in front.
+16:56:28 pilot flight toggle gear Requested flight toggle gear.
+16:56:28 pilot flight toggle gear Busy. No repeat.
+16:56:28 lock Actions locked until receiver restart.
+16:56:28 pilot space brake Pilot relay locked.
+Passed paired relay test with mocked VoiceAttack, practice naming, foreground, cooldown and lock.
+Passed acknowledgement routing for all phrases and unsupported requests.
