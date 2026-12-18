@@ -53,7 +53,7 @@ def choose(pic,box_only=False):
     if len(p)!=4:return
     x,y,z,t=[int(i/scale) for i in p]
     if box_only:
-        if 10<min(abs(x-z),abs(y-t)) and max(abs(x-z),abs(y-t))<=240:return [min(x,z),min(y,t),max(x,z),max(y,t)]
+        if 10<=min(abs(x-z),abs(y-t)) and max(abs(x-z),abs(y-t))<=240:return [min(x,z),min(y,t),max(x,z),max(y,t)]
         print("Select a 10 to 240 pixel badge.");return
     sample=np.asarray(pic.crop((max(0,min(x,z)),max(0,min(y,t)),max(0,max(x,z)),max(0,max(y,t))))).copy()
     if min(sample.shape[:2])>=10 and max(sample.shape[:2])<=240 and sample.std(axis=(0,1)).max()>=12:return sample
