@@ -44,7 +44,7 @@ def summary(v):
         if k+'current' in v and 0<v.get(k+'max',0) and 0<=v[k+'current']<=v[k+'max']:out[name]=round(100*v[k+'current']/v[k+'max'],1)
     for name,k in [('Hull','health'),('Shields','shields.level')]:
         if 0<=v.get(ship+k,-1)<=1:out[name]=round(100*v[ship+k],1)
-    faces=[(val,k.split('[')[-1][:-1]) for k,val in v.items() if k.startswith(ship+'shields.faces[') and 0<=val<=1]
+    faces=[(val,k.split('[')[-1][:-1]) for k,val in v.items() if k.startswith(ship+'shields.faces[') and 0<val<=1]
     if faces:
         val,num=min(faces);out['Lowest reported face']=f'{num} at {val*100:.1f}%'
     for prefix,name in [('actor.state.location.hierarchy[','Location'),('weapons.weapons[','Loadout'),('events.events[','Event')]:
