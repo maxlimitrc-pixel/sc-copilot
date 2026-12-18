@@ -1,0 +1,279 @@
+syntax="proto3";
+package scbridge;
+message T0 {
+  optional bool f1=1;
+  optional bool f2=2;
+}
+message T1 {
+  optional float f1=1;
+  optional float f2=2;
+}
+message T2 {
+  optional int32 f1=1;
+  optional int32 f2=2;
+}
+message T3 {
+  T0 f1=1;
+  T0 f2=2;
+  T0 f3=3;
+  T0 f4=4;
+  T0 f5=5;
+  optional bool f6=6;
+  T0 f7=7;
+  T0 f8=8;
+  T0 f9=9;
+  T0 f10=10;
+  T0 f11=11;
+  optional bool f12=12;
+  optional bool f13=13;
+  optional bool f14=14;
+  optional bool f15=15;
+  T0 f16=16;
+  optional bool f17=17;
+  T0 f18=18;
+  optional bool f19=19;
+}
+message T4 {
+  optional bool f1=1;
+  optional int32 f2=2;
+  optional int32 f3=3;
+  optional int32 f4=4;
+}
+message T5 {
+  T4 f1=1;
+  T3 f2=2;
+  T6 f3=3;
+}
+message T6 {
+  optional float f1=1;
+  optional float f2=2;
+  optional float f3=3;
+  T1 f4=4;
+  T7 f5=5;
+  optional float f6=6;
+  optional float f7=7;
+  optional float f8=8;
+  optional float f9=9;
+  optional float f10=10;
+}
+message T7 {
+  optional bool f1=1;
+  optional float f2=2;
+  optional float f3=3;
+  optional bool f4=4;
+}
+message T8 {
+  optional bool f1=1;
+  optional bool f2=2;
+  optional bool f3=3;
+  optional bool f4=4;
+  optional bool f5=5;
+  optional bool f6=6;
+  optional bool f7=7;
+  optional bool f8=8;
+  optional bool f9=9;
+}
+message T9 {
+  optional int32 f1=1;
+  optional int32 f2=2;
+  optional int32 f3=3;
+  optional int32 f4=4;
+  optional int32 f5=5;
+  optional int32 f6=6;
+  optional int32 f7=7;
+  optional int32 f8=8;
+  optional int32 f9=9;
+  optional int32 f10=10;
+}
+message T10 {
+  optional float f1=1;
+  repeated float f2=2;
+}
+message T11 {
+  optional int32 f1=1;
+  optional bool f2=2;
+}
+message T12 {
+  optional string f1=1;
+  optional string f2=2;
+  optional string f3=3;
+  optional int32 f4=4;
+  optional bool f5=5;
+  T2 f6=6;
+  T9 f7=7;
+  T5 f8=8;
+  T8 f9=9;
+  T10 f10=10;
+  optional float f11=11;
+  T11 f12=12;
+  T25 f13=13;
+}
+message T13 {
+  T12 f2=2;
+}
+message T14 {
+  optional bool f1=1;
+  optional bool f2=2;
+  optional bool f3=3;
+  optional bool f4=4;
+  optional bool f5=5;
+  optional bool f6=6;
+  optional bool f7=7;
+  optional bool f8=8;
+}
+message T15 {
+  optional string f1=1;
+  optional bool f2=2;
+  optional bool f3=3;
+  optional bool f4=4;
+}
+message T16 {
+  optional int32 f1=1;
+  optional uint32 f2=2;
+}
+message T17 {
+  T14 f1=1;
+  optional uint32 f2=2;
+  optional string f3=3;
+  repeated T15 f4=4;
+  repeated T16 f5=5;
+}
+message T18 {
+  optional int32 f1=1;
+}
+message T19 {
+  repeated T18 f1=1;
+}
+message T20 {
+  optional float f1=1;
+  optional float f2=2;
+}
+message T21 {
+  T20 f1=1;
+  T20 f2=2;
+  T20 f3=3;
+}
+message T22 {
+  T21 f2=2;
+  T21 f3=3;
+  optional float f4=4;
+  optional float f5=5;
+}
+message T23 {
+  optional string f1=1;
+  optional string f2=2;
+}
+message T24 {
+  repeated T23 f1=1;
+  T23 f2=2;
+  optional bool f3=3;
+}
+message T25 {
+  optional int32 f1=1;
+  optional float f2=2;
+  optional float f3=3;
+  T23 f4=4;
+  optional float f5=5;
+  optional double f6=6;
+}
+message T26 {
+  T1 f1=1;
+  T1 f2=2;
+  T1 f3=3;
+  T1 f4=4;
+  T1 f5=5;
+  optional float f7=7;
+  optional float f8=8;
+  optional float f9=9;
+  optional int32 f10=10;
+}
+message T27 {
+  optional float f1=1;
+  optional float f2=2;
+  optional bool f3=3;
+}
+message T28 {
+  optional string f1=1;
+}
+message T29 {
+  optional string f1=1;
+  optional string f2=2;
+  optional string f3=3;
+  T28 f4=4;
+  optional uint32 f5=5;
+  optional uint32 f6=6;
+  optional int64 f7=7;
+}
+message T30 {
+  optional uint32 f1=1;
+  T29 f2=2;
+}
+message T31 {
+  optional int32 f1=1;
+  optional int32 f2=2;
+  optional string f3=3;
+  optional int64 f4=4;
+  optional int32 f5=5;
+  T24 f6=6;
+  T30 f7=7;
+  optional uint32 f8=8;
+  optional string f9=9;
+}
+message T32 {
+  T26 f1=1;
+  T31 f2=2;
+  T27 f3=3;
+}
+message T33 {
+  optional bool f1=1;
+}
+message T34 {
+  optional uint64 f1=1;
+  optional int64 f2=2;
+}
+message T35 {
+  optional uint32 f1=1;
+  optional uint32 f2=2;
+}
+message T36 {
+  optional float f1=1;
+  optional float f2=2;
+  optional uint32 f3=3;
+  optional uint32 f4=4;
+}
+message T37 {
+  optional float f1=1;
+  optional float f2=2;
+  optional float f3=3;
+  optional uint32 f4=4;
+}
+message T38 {
+  optional float f1=1;
+  optional float f2=2;
+  optional float f3=3;
+  optional float f4=4;
+  optional float f5=5;
+  T35 f6=6;
+  T36 f7=7;
+  T37 f8=8;
+  optional int64 f9=9;
+  optional string f10=10;
+  optional string f11=11;
+}
+message T39 {
+  optional int32 f1=1;
+  optional bool f2=2;
+  optional string f3=3;
+  T38 f5=5;
+}
+message T41 {
+  T34 f1=1;
+  T13 f3=3;
+  T17 f4=4;
+  T19 f5=5;
+  T32 f6=6;
+  T22 f7=7;
+  T33 f8=8;
+  T39 f9=9;
+}
+

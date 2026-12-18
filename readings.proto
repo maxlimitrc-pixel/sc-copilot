@@ -1,0 +1,15 @@
+syntax="proto3";
+package bridge;
+message Frame { Ship vehicle=3; Person actor=6; }
+message Ship { Systems state=2; }
+message Systems { string class_name=2; Flight flight=8; Shield shields=10; optional float health=11; }
+message Flight { Instruments instruments=3; }
+message Instruments { optional float speed=1; }
+message Shield { optional float level=1; }
+message Person { Vitals vitals=1; Pose state=2; }
+message Pose { int32 locomotion=1; }
+message Vitals { Gauge health=1; Gauge oxygen=2; optional float heart_rate=7; }
+message Gauge { optional float current=1; optional float max=2; }
+message Command { string action_name=1; }
+message Capabilities { repeated Command actions=1; }
+message Result { int32 status=1; }
